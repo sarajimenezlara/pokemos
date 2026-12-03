@@ -31,6 +31,10 @@
                         <input type="hidden" name="_token" value="{{ csrf_token('train' ~ pokemon.id) }}">
                         <button>Entrenar 💪</button>
                     </form>
+                    <form method="post" action="{{ path('app_combate_empezar', {'id': pokemon.id}) }}" style="display: inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('combate' ~ pokemon.id) }}">
+                        <button>Combatir ⚔️</button>
+                    </form>
                 </td>
             </tr>
         {% else %}

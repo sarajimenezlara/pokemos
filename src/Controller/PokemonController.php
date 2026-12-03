@@ -51,7 +51,7 @@ final class PokemonController extends AbstractController
         }
 
         $pokemon = new Pokemon();
-        $pokemon -> setCombatPoints(rand(10, 100));
+        $pokemon -> setCombatPoints(rand(Pokemon::CP_MIN, Pokemon::CP_MAX));
         $pokemon -> setTrainer($this->getUser());
         $pokemon -> setPokedex($pokedex);
 
@@ -75,8 +75,15 @@ final class PokemonController extends AbstractController
             return $this->redirectToRoute('app_pokemon_index');
         }
 
+        // El CP no pasa del máximo (la vida tampoco pasaría de VIDA_MAX)
+        if ($pokemon->getCombatPoints() >= Pokemon::CP_MAX) {
+            $this->addFlash('error', '¡Tu pokémon ya está al máximo!');
+
+            return $this->redirectToRoute('app_pokemon_index');
+        }
+
         $extra = rand(1, 20);
-        $pokemon->setCombatPoints($pokemon->getCombatPoints() + $extra);
+        $pokemon->setCombatPoints(min(Pokemon::CP_MAX, $pokemon->getCombatPoints() + $extra));
         $entityManager->flush();
 
         $this->addFlash('success', "¡Tu pokémon ha ganado $extra CP!");

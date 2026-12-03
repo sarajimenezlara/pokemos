@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Combate{% endblock %}
+
+{% block body %}
+    <h1>¡Combate!</h1>
+
+    <p><strong>{{ combate.mensaje }}</strong></p>
+
+    <div style="display: flex; gap: 40px;">
+        <div>
+            <h2>{{ salvaje.name }} (salvaje)</h2>
+            <img src="{{ asset('uploads/pokedex/' ~ salvaje.image) }}" alt="{{ salvaje.name }}" style="width: 150px;">
+            <p>CP {{ combate.cp }}</p>
+            <p>Vida: {{ combate.lifePokemonSavage }} / {{ vidaMaximaSalvaje }}</p>
+            <progress value="{{ combate.lifePokemonSavage }}" max="{{ vidaMaximaSalvaje }}"></progress>
+        </div>
+
+        <div>
+            <h2>{{ pokemon.pokedex.name }} (tuyo)</h2>
+            <img src="{{ asset('uploads/pokedex/' ~ pokemon.pokedex.image) }}" alt="{{ pokemon.pokedex.name }}" style="width: 150px;">
+            <p>CP {{ pokemon.combatPoints }}</p>
+            <p>Vida: {{ combate.lifePokemon }} / {{ pokemon.vidaMaxima }}</p>
+            <progress value="{{ combate.lifePokemon }}" max="{{ pokemon.vidaMaxima }}"></progress>
+        </div>
+    </div>
+
+    <form method="post" action="{{ path('app_combate_atacar') }}" style="display: inline;">
+        <input type="hidden" name="_token" value="{{ csrf_token('combate') }}">
+        <button>Atacar ⚔️</button>
+    </form>
+
+    {% if puedeCapturar %}
+        <form method="post" action="{{ path('app_combate_capturar') }}" style="display: inline;">
+            <input type="hidden" name="_token" value="{{ csrf_token('combate') }}">
+            <button>Capturar 🔴</button>
+        </form>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_combate_huir') }}" style="display: inline;">
+        <input type="hidden" name="_token" value="{{ csrf_token('combate') }}">
+        <button>Huir</button>
+    </form>
+{% endblock %}
