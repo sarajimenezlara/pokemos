@@ -59,7 +59,9 @@ final class PokemonController extends AbstractController
         $entityManager->persist($pokemon);
         $entityManager->flush();
 
-        return $this->redirectToRoute('app_pokemon_show', ['id' => $pokemon->getId()], Response::HTTP_SEE_OTHER);
+        $this->addFlash('success', '¡Has capturado a ' . $pokedex->getName() . '!');
+
+        return $this->redirectToRoute('app_pokemon_index', [], Response::HTTP_SEE_OTHER);
     }
 
     // Entrenar: suma unos puntos de combate aleatorios al pokémon
@@ -70,7 +72,7 @@ final class PokemonController extends AbstractController
 
         // Solo por POST y con token, como en catch: recargar no suma puntos
         if (!$this->isCsrfTokenValid('train' . $pokemon->getId(), $request->getPayload()->getString('_token'))) {
-            return $this->redirectToRoute('app_pokemon_show', ['id' => $pokemon->getId()]);
+            return $this->redirectToRoute('app_pokemon_index');
         }
 
         $extra = rand(1, 20);
@@ -79,17 +81,7 @@ final class PokemonController extends AbstractController
 
         $this->addFlash('success', "¡Tu pokémon ha ganado $extra CP!");
 
-        return $this->redirectToRoute('app_pokemon_show', ['id' => $pokemon->getId()], Response::HTTP_SEE_OTHER);
-    }
-
-    #[Route('/{id}', name: 'app_pokemon_show', methods: ['GET'])]
-    public function show(Pokemon $pokemon): Response
-    {
-        $this->comprobarPokemonTrainer($pokemon);
-
-        return $this->render('pokemon/show.html.twig', [
-            'pokemon' => $pokemon,
-        ]);
+        return $this->redirectToRoute('app_pokemon_index', [], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/{id}', name: 'app_pokemon_delete', methods: ['POST'])]

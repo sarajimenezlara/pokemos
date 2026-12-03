@@ -26,6 +26,7 @@ final class PokedexController extends AbstractController
     }
 
     #[Route('/new', name: 'app_pokedex_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $entityManager, FileUploader $fileUploader): Response
     {
         $pokedex = new Pokedex();

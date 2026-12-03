@@ -10,13 +10,6 @@
 
 <div class="example-wrapper">
     <h1>Hello entrenador</h1>
-    {% if elegido %}
-        <p>Ya has elegido a tu pokémon:</p>
-        <a href="{{ path('app_pokemon_show', {'id': elegido.id}) }}">
-            <img src="{{ asset('uploads/pokedex/' ~ elegido.pokedex.image) }}" alt="{{ elegido.pokedex.name }}" style="max-width: 200px;">
-        </a>
-        <p>#{{ '%03d'|format(elegido.pokedex.number) }} {{ elegido.pokedex.name }} — CP {{ elegido.combatPoints }}</p>
-    {% else %}
     <p>Elige tu pokémon. ¡Solo puedes elegir uno!</p>
     {% for pokemon in pokemones %}
         <form method="post" action="{{ path('app_pokemon_catch', {'id': pokemon.id}) }}" style="display: inline;">
@@ -28,6 +21,5 @@
     {% else %}
         <p>No hay pokemones.</p>
     {% endfor %}
-    {% endif %}
 </div>
 {% endblock %}

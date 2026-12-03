@@ -2,6 +2,7 @@
 
 namespace App\Security;
 
+use App\Entity\User;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -48,9 +49,13 @@ class LoginAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($targetPath);
         }
 
-        // For example:
+        // Si ya tiene pokémon, a su lista; si es nuevo, a la principal para elegir uno aleatorio
+        $user = $token->getUser();
+        if ($user instanceof User && !$user->getPokemon()->isEmpty()) {
+            return new RedirectResponse($this->urlGenerator->generate('app_pokemon_index'));
+        }
+
         return new RedirectResponse($this->urlGenerator->generate('app_main'));
-        //throw new \Exception('TODO: provide a valid redirect inside '.__FILE__);
     }
 
     protected function getLoginUrl(Request $request): string

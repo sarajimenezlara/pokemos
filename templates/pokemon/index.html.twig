@@ -27,7 +27,11 @@
                 </td>
                 <td>{{ pokemon.combatPoints }}</td>
                 <td>
-                    <a href="{{ path('app_pokemon_show', {'id': pokemon.id}) }}">show</a>                </td>
+                    <form method="post" action="{{ path('app_pokemon_train', {'id': pokemon.id}) }}" style="display: inline;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('train' ~ pokemon.id) }}">
+                        <button>Entrenar 💪</button>
+                    </form>
+                </td>
             </tr>
         {% else %}
             <tr>
