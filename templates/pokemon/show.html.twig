@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pokemon.pokedex.name }} — CP {{ pokemon.combatPoints }}{% endblock %}
+
+{% block body %}
+    <h1>¡Has capturado a {{ pokemon.pokedex.name }}!</h1>
+
+    {% if pokemon.pokedex.image %}
+        <img src="{{ asset('uploads/pokedex/' ~ pokemon.pokedex.image) }}" alt="{{ pokemon.pokedex.name }}" style="max-width: 250px;">
+    {% endif %}
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Nº Pokédex</th>
+                <td>#{{ '%03d'|format(pokemon.pokedex.number) }}</td>
+            </tr>
+            <tr>
+                <th>CP</th>
+                <td>{{ pokemon.combatPoints }}</td>
+            </tr>
+            <tr>
+                <th>Entrenador</th>
+                <td>{{ pokemon.trainer.username }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ asset('uploads/pokedex/' ~ pokemon.pokedex.image) }}" target="_blank">Ver en grande</a>
+
+    <a href="{{ path('app_pokemon_index') }}">back to list</a>
+
+    {{ include('pokemon/_delete_form.html.twig') }}
+
+    {% if pokemon.trainer == app.user %}
+        <form method="post" action="{{ path('app_pokemon_train', {'id': pokemon.id}) }}" style="display: inline;">
+            <input type="hidden" name="_token" value="{{ csrf_token('train' ~ pokemon.id) }}">
+            <button>Entrenar 💪</button>
+        </form>
+    {% endif %}
+{% endblock %}

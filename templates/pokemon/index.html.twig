@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pokemons capturados{% endblock %}
+
+{% block body %}
+    <h1>Pokemons capturados</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Imagen</th>
+                <th>CP</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pokemon in pokemon %}
+            <tr>
+                <td>{{ pokemon.id }}</td>
+                <td>{{ pokemon.pokedex.name }}</td>
+                <td>
+                    {% if pokemon.pokedex.image %}
+                        <img src="{{ asset('uploads/pokedex/' ~ pokemon.pokedex.image) }}" alt="{{ pokemon.pokedex.name }}" style="width: 80px;">
+                    {% endif %}
+                </td>
+                <td>{{ pokemon.combatPoints }}</td>
+                <td>
+                    <a href="{{ path('app_pokemon_show', {'id': pokemon.id}) }}">show</a>                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

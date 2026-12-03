@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Pokedex{% endblock %}
+
+{% block body %}
+    <h1>Edit #{{ '%03d'|format(pokedex.number) }} {{ pokedex.name }}</h1>
+
+    {% if pokedex.image %}
+        <p>Imagen actual (elige otra solo si quieres cambiarla):</p>
+        <img src="{{ asset('uploads/pokedex/' ~ pokedex.image) }}" alt="{{ pokedex.name }}" style="max-width: 150px;">
+    {% endif %}
+
+    {{ include('pokedex/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_pokedex_index') }}">back to list</a>
+
+    {{ include('pokedex/_delete_form.html.twig') }}
+{% endblock %}

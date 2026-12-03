@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pokedex index{% endblock %}
+
+{% block body %}
+    <h1>Pokedex index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nº Pokédex</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pokedex in pokedexes %}
+            <tr>
+                <td>#{{ '%03d'|format(pokedex.number) }}</td>
+                <td>{{ pokedex.name }}</td>
+                <td>
+                    {% if pokedex.image %}
+                        <img src="{{ asset('uploads/pokedex/' ~ pokedex.image) }}" alt="{{ pokedex.name }}" style="width: 80px;">
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_pokedex_show', {'id': pokedex.id}) }}">show</a>
+                    <a href="{{ path('app_pokedex_edit', {'id': pokedex.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_pokedex_new') }}">Create new</a>
+{% endblock %}

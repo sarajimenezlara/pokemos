@@ -19,6 +19,24 @@
         {% endif %}
     </head>
     <body>
+        <nav style="display: flex; gap: 10px; justify-content: flex-end; align-items: center; padding: 10px;">
+            {% if app.user %}
+                <span>Hola, {{ app.user.userIdentifier }}</span>
+                <a href="{{ path('app_logout') }}">Cerrar sesión</a>
+            {% else %}
+                <a href="{{ path('app_login') }}"><button type="button">Login</button></a>
+                <a href="{{ path('app_register') }}"><button type="button">Register</button></a>
+            {% endif %}
+        </nav>
+
+        {% for mensaje in app.flashes('error') %}
+            <p style="color: red;">{{ mensaje }}</p>
+        {% endfor %}
+
+        {% for mensaje in app.flashes('success') %}
+            <p style="color: green;">{{ mensaje }}</p>
+        {% endfor %}
+
         {% block body %}{% endblock %}
     </body>
 </html>

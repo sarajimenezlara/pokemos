@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}#{{ '%03d'|format(pokedex.number) }} {{ pokedex.name }}{% endblock %}
+
+{% block body %}
+    <h1>#{{ '%03d'|format(pokedex.number) }} {{ pokedex.name }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Nº Pokédex</th>
+                <td>#{{ '%03d'|format(pokedex.number) }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ pokedex.name }}</td>
+            </tr>
+            <tr>
+                <th>Image</th>
+                <td>
+                    {% if pokedex.image %}
+                        <img src="{{ asset('uploads/pokedex/' ~ pokedex.image) }}" alt="{{ pokedex.name }}" style="max-width: 250px;">
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_pokedex_index') }}">back to list</a>
+
+    <a href="{{ path('app_pokedex_edit', {'id': pokedex.id}) }}">edit</a>
+
+    {{ include('pokedex/_delete_form.html.twig') }}
+{% endblock %}
